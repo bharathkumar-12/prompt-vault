@@ -1,383 +1,144 @@
 <!doctype html>
-<html class="dark" lang="en">
+<html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Prompt Vault — Syntactic Architect</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-    <script>
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            colors: {
-              'background':                '#0b1326',
-              'surface':                   '#0b1326',
-              'surface-dim':               '#0b1326',
-              'surface-bright':            '#31394d',
-              'surface-container-lowest':  '#060e20',
-              'surface-container-low':     '#131b2e',
-              'surface-container':         '#171f33',
-              'surface-container-high':    '#222a3d',
-              'surface-container-highest': '#2d3449',
-              'surface-variant':           '#2d3449',
-              'on-surface':                '#dae2fd',
-              'on-surface-variant':        '#c1c6d7',
-              'on-background':             '#dae2fd',
-              'primary':                   '#a7c8ff',
-              'primary-container':         '#3291ff',
-              'primary-fixed':             '#d5e3ff',
-              'primary-fixed-dim':         '#a7c8ff',
-              'on-primary':                '#003061',
-              'on-primary-container':      '#002a55',
-              'on-primary-fixed':          '#001b3c',
-              'on-primary-fixed-variant':  '#004788',
-              'inverse-primary':           '#005eb2',
-              'secondary':                 '#b7c8e1',
-              'secondary-container':       '#3a4a5f',
-              'secondary-fixed':           '#d3e4fe',
-              'secondary-fixed-dim':       '#b7c8e1',
-              'on-secondary':              '#213145',
-              'on-secondary-container':    '#a9bad3',
-              'on-secondary-fixed':        '#0b1c30',
-              'on-secondary-fixed-variant':'#38485d',
-              'tertiary':                  '#ffb695',
-              'tertiary-container':        '#ef6719',
-              'tertiary-fixed':            '#ffdbcc',
-              'tertiary-fixed-dim':        '#ffb695',
-              'on-tertiary':               '#571e00',
-              'on-tertiary-container':     '#4c1a00',
-              'on-tertiary-fixed':         '#351000',
-              'on-tertiary-fixed-variant': '#7c2e00',
-              'error':                     '#ffb4ab',
-              'error-container':           '#93000a',
-              'on-error':                  '#690005',
-              'on-error-container':        '#ffdad6',
-              'outline':                   '#8b90a0',
-              'outline-variant':           '#414754',
-              'inverse-surface':           '#dae2fd',
-              'inverse-on-surface':        '#283044',
-              'surface-tint':              '#a7c8ff',
-            },
-            fontFamily: {
-              headline: ['Space Grotesk', 'sans-serif'],
-              body:     ['Inter', 'sans-serif'],
-              label:    ['Inter', 'sans-serif'],
-              mono:     ['JetBrains Mono', 'monospace'],
-            },
-            borderRadius: {
-              DEFAULT: '0.125rem',
-              sm:      '0.125rem',
-              md:      '0.125rem',
-              lg:      '0.25rem',
-              xl:      '0.5rem',
-              full:    '0.75rem',
-            },
-          },
-        },
-      };
-    </script>
-    <link rel="stylesheet" href="styles.css" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prompt Vault</title>
+    <meta name="description" content="A local-first library for the prompts you reuse: tags, fill-in variables, version history and notes. Everything stays in your browser." />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b1326" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/styles.css" />
   </head>
 
-  <body class="bg-surface text-on-surface font-body h-screen overflow-hidden flex selection:bg-primary/30">
+  <body>
+    <a class="skip-link" href="#main">Skip to prompts</a>
 
-    <!-- ───────────────────────── SIDEBAR ───────────────────────── -->
-    <aside class="h-screen w-64 flex-shrink-0 bg-surface-container-low flex flex-col">
-      <!-- Logo -->
-      <div class="p-6 pb-4">
-        <div class="flex items-center gap-3 mb-8">
-          <div class="w-8 h-8 rounded primary-gradient flex items-center justify-center flex-shrink-0">
-            <span class="material-symbols-outlined text-on-primary-container" style="font-size:16px;font-variation-settings:'FILL' 1,'wght' 600">terminal</span>
-          </div>
-          <div>
-            <h1 class="text-base font-bold tracking-tighter text-primary font-headline leading-tight">Prompt Vault</h1>
-            <p class="text-[10px] text-outline uppercase tracking-widest leading-tight">Syntactic Architect</p>
-          </div>
-        </div>
+    <!-- Icon sprite: 24px grid, stroked with currentColor (see .icon in css/styles.css) -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="i-terminal" viewBox="0 0 24 24"><path d="M4 17l6-5-6-5M12 19h8"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></symbol>
+      <symbol id="i-copy-plus" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9M14.5 12.5v6M11.5 15.5h6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+      <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+      <symbol id="i-circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></symbol>
+      <symbol id="i-circle-minus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.5h.01"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 102.6-6.1L3.5 8.5M3.5 3.5v5h5M12 7.5V12l3 2"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 20h14"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-library" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M7.5 14h9"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M10 4l1.6 4.4L16 10l-4.4 1.6L10 16l-1.6-4.4L4 10l4.4-1.6zM18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></symbol>
+      <symbol id="i-list-check" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M3.5 6l1.2 1.2L7 4.8M3.5 12l1.2 1.2L7 10.8M3.5 18l1.2 1.2L7 16.8"/></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 5h14v10H10l-5 4z"/></symbol>
+      <symbol id="i-braces" viewBox="0 0 24 24"><path d="M9 4C7 4 6.5 5 6.5 6.5v2C6.5 10 5.5 12 4 12c1.5 0 2.5 2 2.5 3.5v2C6.5 19 7 20 9 20M15 4c2 0 2.5 1 2.5 2.5v2c0 1.5 1 3.5 2.5 3.5-1.5 0-2.5 2-2.5 3.5v2c0 1.5-.5 2.5-2.5 2.5"/></symbol>
+    </svg>
 
-        <!-- New Prompt CTA -->
-        <button id="openFormBtn" class="w-full py-2.5 px-4 mb-6 primary-gradient text-on-primary-container font-semibold rounded text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-opacity active:scale-95">
-          <span class="material-symbols-outlined text-base leading-none">add</span>
-          New Prompt
-        </button>
+    <div class="app">
+      <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
+      <div class="scrim" id="scrim" hidden></div>
 
-        <!-- Nav -->
-        <nav class="space-y-0.5">
-          <div class="flex items-center gap-3 px-3 py-2 rounded bg-surface-container-high text-primary font-semibold text-sm cursor-default">
-            <span class="material-symbols-outlined text-base">terminal</span>
-            Prompt Library
-          </div>
-          <div class="flex items-center gap-3 px-3 py-2 rounded text-outline hover:text-on-surface hover:bg-surface-container transition-colors text-sm cursor-default">
-            <span class="material-symbols-outlined text-base">model_training</span>
-            Model Playgrounds
-          </div>
-          <div class="flex items-center gap-3 px-3 py-2 rounded text-outline hover:text-on-surface hover:bg-surface-container transition-colors text-sm cursor-default">
-            <span class="material-symbols-outlined text-base">science</span>
-            Experiments
-          </div>
-          <div class="flex items-center gap-3 px-3 py-2 rounded text-outline hover:text-on-surface hover:bg-surface-container transition-colors text-sm cursor-default">
-            <span class="material-symbols-outlined text-base">analytics</span>
-            Analytics
-          </div>
-        </nav>
-      </div>
-
-      <!-- Collections -->
-      <div class="mt-auto p-6 pt-4 border-t border-outline-variant/15">
-        <p class="text-[10px] text-outline uppercase tracking-[0.2em] mb-2 px-3">Collections</p>
-        <div class="space-y-0.5">
-          <div class="flex items-center gap-3 px-3 py-1.5 text-sm text-outline hover:text-on-surface hover:bg-surface-container transition-colors rounded cursor-default">
-            <span class="material-symbols-outlined text-base">star</span>
-            Favorites
-          </div>
-          <div class="flex items-center gap-3 px-3 py-1.5 text-sm text-outline hover:text-on-surface hover:bg-surface-container transition-colors rounded cursor-default">
-            <span class="material-symbols-outlined text-base">history</span>
-            Recent
-          </div>
-          <div class="flex items-center gap-3 px-3 py-1.5 text-sm text-outline hover:text-on-surface hover:bg-surface-container transition-colors rounded cursor-default">
-            <span class="material-symbols-outlined text-base">label</span>
-            Model Tags
-          </div>
-        </div>
-      </div>
-    </aside>
-
-    <!-- ────────────────────────── MAIN ─────────────────────────── -->
-    <main class="flex-1 flex flex-col min-w-0 bg-surface overflow-hidden">
-
-      <!-- Top Nav -->
-      <header class="h-14 flex items-center justify-between px-6 bg-surface/80 backdrop-blur-xl sticky top-0 z-40 border-b border-outline-variant/10">
-        <div class="flex items-center gap-4 flex-1">
-          <!-- Search -->
-          <div class="relative w-full max-w-sm group">
-            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg pointer-events-none">search</span>
-            <input
-              id="searchInput"
-              type="search"
-              placeholder="Search prompts, models…"
-              aria-label="Search prompts"
-              class="w-full bg-surface-container-lowest border-none rounded py-1.5 pl-10 pr-4 text-sm text-on-surface placeholder:text-outline focus:ring-1 focus:ring-primary-container/50 focus:outline-none transition-all"
-            />
-          </div>
-        </div>
-
-        <!-- Actions -->
-        <div class="flex items-center gap-2 ml-4">
-          <button onclick="loadDemoData()" class="nav-btn">
-            <span class="material-symbols-outlined text-base">auto_awesome</span>
-            Demo
+      <div class="main-col" id="mainCol">
+        <header class="topbar">
+          <button type="button" class="icon-btn menu-btn" id="navToggle" data-action="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg>
           </button>
-          <button id="exportBtn" class="nav-btn">
-            <span class="material-symbols-outlined text-base">upload_file</span>
-            Export
-          </button>
-          <button id="importBtn" class="nav-btn">
-            <span class="material-symbols-outlined text-base">file_download</span>
-            Import
-          </button>
-          <input id="importFile" type="file" accept="application/json" class="hidden" />
-        </div>
-      </header>
-
-      <!-- Content Canvas -->
-      <div class="flex-1 overflow-y-auto p-8 pb-16 custom-scrollbar">
-
-        <!-- Page Header + Stats -->
-        <div class="grid grid-cols-12 gap-8 mb-8 items-end">
-          <div class="col-span-12 lg:col-span-8">
-            <h2 class="font-headline text-4xl font-bold tracking-tight text-on-surface mb-2">Prompt Library</h2>
-            <p class="text-on-surface-variant max-w-xl text-sm">Manage and version your architectural prompt patterns. Optimize for latency, token density, and semantic accuracy.</p>
-          </div>
-          <div class="col-span-12 lg:col-span-4 flex gap-4">
-            <div class="bg-surface-container-low p-4 rounded flex-1">
-              <div class="text-[10px] text-outline uppercase tracking-widest mb-1">Active Prompts</div>
-              <div id="promptCount" class="text-2xl font-mono font-bold text-primary">0</div>
-            </div>
-            <div class="bg-surface-container-low p-4 rounded flex-1">
-              <div class="text-[10px] text-outline uppercase tracking-widest mb-1">Avg Rating</div>
-              <div id="avgRating" class="text-2xl font-mono font-bold text-tertiary">—</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Filters Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-          <div class="flex items-center gap-2">
-            <button class="bg-surface-container-high text-on-surface px-4 py-1.5 rounded text-xs font-medium border-b-2 border-primary">
-              All Prompts
+          <form class="search" role="search">
+            <label for="searchInput" class="sr-only">Search prompts</label>
+            <svg class="icon search-icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+            <input id="searchInput" type="search" placeholder="Search prompts, models, tags…" autocomplete="off" spellcheck="false" aria-keyshortcuts="/" />
+            <kbd class="search-key" aria-hidden="true">/</kbd>
+          </form>
+          <div class="top-actions">
+            <button type="button" class="btn" data-action="import" data-key="import">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-upload"></use></svg><span class="btn-label">Import</span>
             </button>
+            <button type="button" class="btn" data-action="export" data-key="export">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg><span class="btn-label">Export</span>
+            </button>
+            <input id="importFile" type="file" accept="application/json,.json" hidden tabindex="-1" />
           </div>
-          <div class="flex items-center gap-3">
-            <select id="sortSelect" aria-label="Sort prompts" class="bg-surface-container-low border-none text-xs rounded py-1.5 pl-3 pr-8 focus:ring-1 focus:ring-primary/40 focus:outline-none text-on-surface-variant appearance-none sort-select-arrow cursor-pointer">
-              <option value="newest">Sort: Last Updated</option>
-              <option value="oldest">Sort: Oldest first</option>
-              <option value="rating">Sort: Highest rated</option>
-              <option value="title">Sort: A → Z</option>
-            </select>
-          </div>
-        </div>
+        </header>
 
-        <!-- Prompts Grid -->
-        <div id="promptsContainer" class="prompts-grid">
-          <div class="empty-state">
-            <div class="empty-icon" aria-hidden="true">📭</div>
-            <p class="empty-title">No prompts yet</p>
-            <p class="empty-sub">Click "New Prompt" in the sidebar to get started.</p>
-          </div>
-        </div>
-
-      </div>
-    </main>
-
-    <!-- ───────────── NEW PROMPT PANEL (slide-over) ──────────────── -->
-    <div id="formPanel" class="form-panel" aria-hidden="true">
-      <div class="form-panel-backdrop" id="formPanelBackdrop"></div>
-      <div class="form-panel-drawer">
-        <!-- Panel Header -->
-        <div class="flex items-center justify-between p-6 border-b border-outline-variant/15">
-          <div>
-            <h2 class="font-headline font-bold text-base text-on-surface tracking-tight">New Prompt</h2>
-            <p class="text-[10px] text-outline uppercase tracking-widest mt-0.5">Architect a new pattern</p>
-          </div>
-          <button id="closeFormBtn" class="p-1.5 text-outline hover:text-on-surface transition-colors rounded hover:bg-surface-container-high">
-            <span class="material-symbols-outlined">close</span>
+        <div id="banner" class="banner" role="alert" hidden>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>
+          <p class="banner-text"></p>
+          <button type="button" class="icon-btn" data-action="dismiss-banner" aria-label="Dismiss message">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg>
           </button>
         </div>
 
-        <!-- Form -->
-        <form id="promptForm" class="flex flex-col gap-5 p-6 flex-1 overflow-y-auto">
-
-          <div class="form-field">
-            <label for="promptTitle" class="field-label">Prompt Title</label>
-            <input type="text" id="promptTitle" placeholder="e.g. SQL Query Optimiser" required
-              class="field-input" />
+        <main id="main" tabindex="-1">
+          <div id="view">
+            <noscript><p class="empty">Prompt Vault runs entirely in your browser and needs JavaScript to be turned on.</p></noscript>
           </div>
-
-          <div class="form-field">
-            <label for="promptContent" class="field-label">Prompt Content</label>
-            <textarea id="promptContent" rows="9" required placeholder="Write your prompt here…"
-              class="field-input field-mono resize-y"></textarea>
-          </div>
-
-          <div class="form-field">
-            <label for="modelName" class="field-label">Target Model</label>
-            <input type="text" id="modelName" maxlength="100"
-              placeholder="e.g. gpt-4o, claude-sonnet-4-6" required
-              class="field-input" />
-          </div>
-
-          <div class="pt-2">
-            <button type="submit" class="w-full py-2.5 primary-gradient text-on-primary-container font-bold text-sm rounded flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
-              <span class="material-symbols-outlined text-base leading-none">save</span>
-              Save Prompt
-            </button>
-          </div>
-
-        </form>
+        </main>
       </div>
     </div>
 
-    <!-- ────────────── IMPORT CONFLICT MODAL ───────────────── -->
-    <div id="conflictModal" class="stitch-modal" aria-hidden="true">
-      <div class="stitch-modal-dialog glass-panel">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="material-symbols-outlined text-tertiary">warning</span>
-          <h3 class="font-headline font-bold text-base text-on-surface">Import Conflict</h3>
+    <dialog id="detailDialog" class="sheet" aria-labelledby="detailTitle"></dialog>
+    <dialog id="editorDialog" class="sheet" aria-labelledby="editorTitle"></dialog>
+    <dialog id="importDialog" class="modal" aria-labelledby="importTitle"></dialog>
+
+    <dialog id="shortcutsDialog" class="modal" aria-labelledby="shortcutsTitle">
+      <div class="modal-inner">
+        <header class="sheet-head">
+          <div class="sheet-title"><p class="eyebrow">Help</p><h2 id="shortcutsTitle" tabindex="-1">Shortcuts and search tips</h2></div>
+          <div class="sheet-tools"><button type="button" class="icon-btn" data-action="close-shortcuts" aria-label="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg></button></div>
+        </header>
+        <div class="sheet-body">
+          <h3 class="sub">Keyboard</h3>
+          <dl class="keys">
+            <div><dt><kbd>/</kbd></dt><dd>Focus the search box</dd></div>
+            <div><dt><kbd>n</kbd></dt><dd>Write a new prompt</dd></div>
+            <div><dt><kbd>?</kbd></dt><dd>Open this help</dd></div>
+            <div><dt><kbd>Esc</kbd></dt><dd>Close the open sheet or dialog</dd></div>
+          </dl>
+          <h3 class="sub">Search</h3>
+          <p class="muted">Words must all appear in a prompt’s title, text, model, tags or notes. Narrow it with:</p>
+          <dl class="keys">
+            <div><dt><code>tag:code</code></dt><dd>Prompts with that tag</dd></div>
+            <div><dt><code>model:claude</code></dt><dd>Model name contains the text</dd></div>
+            <div><dt><code>rating:&gt;=4</code></dt><dd>Also <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>=</code></dd></div>
+            <div><dt><code>rating:none</code></dt><dd>Not rated yet</dd></div>
+            <div><dt><code>is:favorite</code></dt><dd>Also <code>is:template</code>, <code>is:unrated</code></dd></div>
+            <div><dt><code>"exact phrase"</code></dt><dd>Match the words together</dd></div>
+          </dl>
+          <h3 class="sub">Templates</h3>
+          <p class="muted">Write <code>{{name}}</code> anywhere in a prompt. Open it and you get a field for each variable and a live, copy-ready result.</p>
         </div>
-        <p id="conflictMessage" class="text-sm text-on-surface-variant mb-6">
-          Duplicate prompt IDs found. Choose how to resolve conflicts.
-        </p>
-        <div class="grid grid-cols-3 gap-3 mb-4">
-          <button id="conflictMerge" class="conflict-btn conflict-btn-primary">
-            <span class="material-symbols-outlined text-primary mb-1">call_merge</span>
-            <span class="text-[10px] font-bold text-on-surface">Merge</span>
-            <span class="text-[8px] text-outline">Keep both</span>
-          </button>
-          <button id="conflictOverwrite" class="conflict-btn">
-            <span class="material-symbols-outlined text-error mb-1">find_replace</span>
-            <span class="text-[10px] font-bold text-on-surface">Overwrite</span>
-            <span class="text-[8px] text-outline">Replace existing</span>
-          </button>
-          <button id="conflictCreateNew" class="conflict-btn">
-            <span class="material-symbols-outlined text-secondary mb-1">add_circle</span>
-            <span class="text-[10px] font-bold text-on-surface">Create New</span>
-            <span class="text-[8px] text-outline">Force unique</span>
-          </button>
-        </div>
-        <button id="conflictCancel" class="w-full py-2 bg-surface-container text-error text-xs rounded hover:bg-error/10 transition-colors flex items-center justify-center gap-2">
-          <span class="material-symbols-outlined text-sm">close</span>
-          Cancel Import
-        </button>
+        <footer class="sheet-foot"><div class="btn-row foot-actions"><button type="button" class="btn btn-primary" data-action="close-shortcuts">Done</button></div></footer>
+        <p class="sr-only live" aria-live="polite"></p>
       </div>
-    </div>
+    </dialog>
 
-    <!-- ─────────── TOAST MESSAGES ─────────── -->
-    <div id="messageArea" class="message-area" aria-live="polite"></div>
+    <div id="toasts" class="toasts" role="region" aria-label="Notifications"></div>
+    <p id="live" class="sr-only" aria-live="polite"></p>
 
-    <!-- ─────────── STATUS BAR ─────────── -->
-    <footer class="fixed bottom-0 left-0 right-0 h-7 z-50 bg-surface-container-lowest border-t border-outline-variant/15 flex items-center justify-between px-4 font-mono text-[10px] uppercase tracking-widest">
-      <div class="flex items-center gap-6 text-outline">
-        <span class="flex items-center gap-1.5 text-primary">
-          <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
-          Ready
-        </span>
-        <span>Token Engine: Active</span>
-      </div>
-      <div class="flex items-center gap-4 text-outline">
-        <span>Library v1.0.0</span>
-        <span class="flex items-center gap-1 text-primary">
-          <span class="material-symbols-outlined" style="font-size:10px">check_circle</span>
-          Local Storage
-        </span>
-      </div>
-    </footer>
-
-    <script src="script.js"></script>
-    <script>
-      // Panel open/close
-      const formPanel    = document.getElementById('formPanel');
-      const openFormBtn  = document.getElementById('openFormBtn');
-      const closeFormBtn = document.getElementById('closeFormBtn');
-      const backdrop     = document.getElementById('formPanelBackdrop');
-
-      function openPanel() {
-        formPanel.setAttribute('aria-hidden', 'false');
-        formPanel.classList.add('open');
-      }
-      function closePanel() {
-        formPanel.setAttribute('aria-hidden', 'true');
-        formPanel.classList.remove('open');
-      }
-      openFormBtn.addEventListener('click', openPanel);
-      closeFormBtn.addEventListener('click', closePanel);
-      backdrop.addEventListener('click', closePanel);
-
-      // Close panel after form submit (script.js fires submit event)
-      document.getElementById('promptForm').addEventListener('submit', () => {
-        setTimeout(closePanel, 300);
-      });
-
-      // Avg rating display
-      function updateAvgRating() {
-        const prompts = JSON.parse(localStorage.getItem('prompts') || '[]');
-        const rated = prompts.filter(p => p.rating > 0);
-        const el = document.getElementById('avgRating');
-        if (!el) return;
-        if (rated.length === 0) { el.textContent = '—'; return; }
-        const avg = rated.reduce((s, p) => s + p.rating, 0) / rated.length;
-        el.textContent = avg.toFixed(1);
-      }
-
-      // Re-compute after any render
-      const orig = window.renderPrompts;
-      if (typeof orig === 'function') {
-        const _orig = orig;
-        window.renderPrompts = function() { _orig.apply(this, arguments); updateAvgRating(); };
-      }
-      document.addEventListener('DOMContentLoaded', updateAvgRating);
-    </script>
+    <script src="js/lib/util.js"></script>
+    <script src="js/lib/template.js"></script>
+    <script src="js/lib/diff.js"></script>
+    <script src="js/lib/search.js"></script>
+    <script src="js/lib/data.js"></script>
+    <script src="js/lib/storage.js"></script>
+    <script src="js/data/samples.js"></script>
+    <script src="js/ui/dom.js"></script>
+    <script src="js/ui/views.js"></script>
+    <script src="js/ui/detail.js"></script>
+    <script src="js/ui/editor.js"></script>
+    <script src="js/ui/importer.js"></script>
+    <script src="js/app.js"></script>
   </body>
 </html>
